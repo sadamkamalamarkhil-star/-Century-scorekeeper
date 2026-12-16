@@ -1,0 +1,3 @@
+{
+  "install": "if [ ! -x /usr/bin/chromium ] && [ -x /usr/bin/google-chrome ]; then sudo -n ln -sfn /usr/bin/google-chrome /usr/bin/chromium 2>/dev/null || true; fi && sed -i '/case \\$- in/,/esac/d' \"$HOME/.bashrc\" 2>/dev/null || true && (grep -qxF 'export CUESCORE_CHROMIUM=/usr/bin/google-chrome' \"$HOME/.bashrc\" 2>/dev/null || echo 'export CUESCORE_CHROMIUM=/usr/bin/google-chrome' >> \"$HOME/.bashrc\") && PIP_DISABLE_PIP_VERSION_CHECK=1 python3 -m pip install --no-input -q 'playwright>=1.62.0'"
+}
